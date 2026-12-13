@@ -1,0 +1,42 @@
+PASS file integrity.
+L  coefficients  short_min_weight  fixed_label_exhaustion
+2 12 1 yes
+3 012 2 yes
+4 2221 4 yes
+5 12020 3 yes
+6 111121 4 yes
+7 1100202 5 yes
+8 11012112 6 formula only
+9 110012011 7 formula only
+10 1100020100 8 formula only
+11 11000020002 9 formula only
+12 110000020100 9 formula only
+13 1100000002111 9 formula only
+14 11000000121211 9 formula only
+PASS exact checks.
+L 2 orbit 4 nonzero max 2 four-term count 36
+  all nonzero labels 80 minimum short weight 1
+L 3 orbit 10 nonzero max 2 four-term count 270
+  all nonzero labels 728 minimum short weight 2
+L 4 orbit 28 nonzero max 2 four-term count 2268
+  all nonzero labels 6560 minimum short weight 4
+L 5 orbit 82 nonzero max 2 four-term count 19926
+  all nonzero labels 59048 minimum short weight 3
+L 6 orbit 244 nonzero max 2 four-term count 177876
+L 7 orbit 730 nonzero max 2 four-term count 1596510
+PASS orbit and exact gap checks.
+L 2 D 5 tick_counts {1: 1, 2: 2, 3: 1, 4: 1} deviating 3 of 5 max_grid_error 1.3e-15
+  support size 1 largest error by trace duality 0.97216766
+  support size 2 largest error by trace duality 1.60000000
+L 3 D 14 tick_counts {1: 4, 2: 5, 3: 4, 4: 1} deviating 9 of 14 max_grid_error 8.9e-15
+  support size 1 largest error by trace duality 0.81484234
+  support size 2 largest error by trace duality 1.55545090
+L 4 D 41 tick_counts {1: 13, 2: 14, 3: 13, 4: 1} deviating 27 of 41 max_grid_error 2.1e-14
+  support size 1 largest error by trace duality 0.51144360
+  support size 2 largest error by trace duality 1.13537377
+L 5 D 122 tick_counts {1: 40, 2: 41, 3: 40, 4: 1} deviating 81 of 122 max_grid_error 1.3e-13
+  support size 1 largest error by trace duality 0.34242536
+L 6 D 365 tick_counts {1: 121, 2: 122, 3: 121, 4: 1} deviating 243 of 365 max_grid_error 1.1e-12
+  support size 1 largest error by trace duality 0.21107606
+PASS dense circuit checks.
+PASS scientific checks. Formal Lean proof still missing.

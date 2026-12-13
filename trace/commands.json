@@ -1,0 +1,52 @@
+{
+  "scope": "Selected Codex scientific command records for PC-5220, in execution order. Command lines are normalized and wrappers, machine paths, environment diagnostics, private content and restricted task files omitted. This is a redacted excerpt. The final programs and outputs are included separately.",
+  "sources": [
+    {
+      "action": "Read the public catalog and recheck its status",
+      "output": "1966\r\n[('PC-005220', 'Uniform strong-ETH bounds in a local Floquet model with non-clock level spacings', 'open', '2026-12-01', 'lean', 0)]\r\nConstruction on open cubic boxes from a fixed finite alphabet of algebraic gates with a computable placement algorithm, in a fixed sector of a nontrivial on-site cyclic symmetry, satisfying the exponential dimension, non-clock gap fraction, and uniform strong-ETH conditions."
+    },
+    {
+      "action": "Search Physics Commons GitHub issues for PC-5220, PC-005220, Singer and non-clock",
+      "result": "No matching submission returned during this check."
+    },
+    {
+      "action": "Read Tsuji, arXiv:2611.22391, Sections III, IV and VI",
+      "url": "https://arxiv.org/pdf/2611.22391"
+    }
+  ],
+  "events": [
+    {
+      "command": "python -I -B exact_checks.py",
+      "exit": 0,
+      "output": "L  coefficients  short_min_weight  fixed_label_exhaustion\n2 12 1 yes\n3 012 2 yes\n4 2221 4 yes\n5 12020 3 yes\n6 111121 4 yes\n7 1100202 5 yes\n8 11012112 6 formula only\n9 110012011 7 formula only\n10 1100020100 8 formula only\n11 11000020002 9 formula only\n12 110000020100 9 formula only\n13 1100000002111 9 formula only\n14 11000000121211 9 formula only\nPASS exact checks."
+    },
+    {
+      "command": "python -I -B matrix_checks.py",
+      "exit": 1,
+      "output": "Traceback (most recent call last):\n  File \"matrix_checks.py\", line 92, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"matrix_checks.py\", line 90, in main\n    for L in range(2,7):run(L)\n                        ^^^^^^\n  File \"matrix_checks.py\", line 70, in run\n    check(2*num>=D,'gap criterion')\n  File \"matrix_checks.py\", line 17, in check\n    if not x:raise ArithmeticError(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nArithmeticError: gap criterion",
+      "note": "The trial threshold 1/3 with L0=2 failed at length two. The normalized gap of length three ticks is 5/4 there."
+    },
+    {
+      "command": "python -I -B matrix_checks.py",
+      "exit": 0,
+      "output": "L 2 D 5 tick_counts {1: 1, 2: 2, 3: 1, 4: 1} deviating 3 of 5 max_grid_error 1.3e-15\n  largest one-site error by trace duality 0.97216766\nL 3 D 14 tick_counts {1: 4, 2: 5, 3: 4, 4: 1} deviating 9 of 14 max_grid_error 8.9e-15\n  largest one-site error by trace duality 0.81484234\nL 4 D 41 tick_counts {1: 13, 2: 14, 3: 13, 4: 1} deviating 27 of 41 max_grid_error 2.1e-14\n  largest one-site error by trace duality 0.51144360\nL 5 D 122 tick_counts {1: 40, 2: 41, 3: 40, 4: 1} deviating 81 of 122 max_grid_error 1.3e-13\nL 6 D 365 tick_counts {1: 121, 2: 122, 3: 121, 4: 1} deviating 243 of 365 max_grid_error 1.1e-12\nPASS dense circuit checks.",
+      "note": "Corrected to threshold 1/4. The later run also tests two-site observables."
+    },
+    {
+      "command": "python -I -B private/verifier/check.py .",
+      "exit": 0,
+      "output": "{\"valid\": false, \"level\": null, \"milestone\": null, \"score\": null, \"message\": \"missing .\\\\Solution.lean\"}",
+      "note": "Official verifier, invoked without a Lean solution. The process returns exit 0 for a negative verdict as well. No L4 claim."
+    },
+    {
+      "command": "python -I -B matrix_checks.py",
+      "exit": 0,
+      "output": "L 2 D 5 tick_counts {1: 1, 2: 2, 3: 1, 4: 1} deviating 3 of 5 max_grid_error 1.3e-15\n  support size 1 largest error by trace duality 0.97216766\n  support size 2 largest error by trace duality 1.60000000\nL 3 D 14 tick_counts {1: 4, 2: 5, 3: 4, 4: 1} deviating 9 of 14 max_grid_error 8.9e-15\n  support size 1 largest error by trace duality 0.81484234\n  support size 2 largest error by trace duality 1.55545090\nL 4 D 41 tick_counts {1: 13, 2: 14, 3: 13, 4: 1} deviating 27 of 41 max_grid_error 2.1e-14\n  support size 1 largest error by trace duality 0.51144360\n  support size 2 largest error by trace duality 1.13537377\nL 5 D 122 tick_counts {1: 40, 2: 41, 3: 40, 4: 1} deviating 81 of 122 max_grid_error 1.3e-13\n  support size 1 largest error by trace duality 0.34242536\nL 6 D 365 tick_counts {1: 121, 2: 122, 3: 121, 4: 1} deviating 243 of 365 max_grid_error 1.1e-12\n  support size 1 largest error by trace duality 0.21107606\nPASS dense circuit checks."
+    },
+    {
+      "command": "python -I -B orbit_checks.py",
+      "exit": 0,
+      "output": "L 2 orbit 4 nonzero max 2 four-term count 36\n  all nonzero labels 80 minimum short weight 1\nL 3 orbit 10 nonzero max 2 four-term count 270\n  all nonzero labels 728 minimum short weight 2\nL 4 orbit 28 nonzero max 2 four-term count 2268\n  all nonzero labels 6560 minimum short weight 4\nL 5 orbit 82 nonzero max 2 four-term count 19926\n  all nonzero labels 59048 minimum short weight 3\nL 6 orbit 244 nonzero max 2 four-term count 177876\nL 7 orbit 730 nonzero max 2 four-term count 1596510\nPASS orbit and exact gap checks."
+    }
+  ]
+}

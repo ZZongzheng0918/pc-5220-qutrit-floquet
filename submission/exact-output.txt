@@ -1,0 +1,15 @@
+L  coefficients  short_min_weight  fixed_label_exhaustion
+2 12 1 yes
+3 012 2 yes
+4 2221 4 yes
+5 12020 3 yes
+6 111121 4 yes
+7 1100202 5 yes
+8 11012112 6 formula only
+9 110012011 7 formula only
+10 1100020100 8 formula only
+11 11000020002 9 formula only
+12 110000020100 9 formula only
+13 1100000002111 9 formula only
+14 11000000121211 9 formula only
+PASS exact checks.

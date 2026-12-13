@@ -1,0 +1,11 @@
+L 2 orbit 4 nonzero max 2 four-term count 36
+  all nonzero labels 80 minimum short weight 1
+L 3 orbit 10 nonzero max 2 four-term count 270
+  all nonzero labels 728 minimum short weight 2
+L 4 orbit 28 nonzero max 2 four-term count 2268
+  all nonzero labels 6560 minimum short weight 4
+L 5 orbit 82 nonzero max 2 four-term count 19926
+  all nonzero labels 59048 minimum short weight 3
+L 6 orbit 244 nonzero max 2 four-term count 177876
+L 7 orbit 730 nonzero max 2 four-term count 1596510
+PASS orbit and exact gap checks.

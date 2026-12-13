@@ -1,0 +1,14 @@
+L 2 D 5 tick_counts {1: 1, 2: 2, 3: 1, 4: 1} deviating 3 of 5 max_grid_error 1.3e-15
+  support size 1 largest error by trace duality 0.97216766
+  support size 2 largest error by trace duality 1.60000000
+L 3 D 14 tick_counts {1: 4, 2: 5, 3: 4, 4: 1} deviating 9 of 14 max_grid_error 8.9e-15
+  support size 1 largest error by trace duality 0.81484234
+  support size 2 largest error by trace duality 1.55545090
+L 4 D 41 tick_counts {1: 13, 2: 14, 3: 13, 4: 1} deviating 27 of 41 max_grid_error 2.1e-14
+  support size 1 largest error by trace duality 0.51144360
+  support size 2 largest error by trace duality 1.13537377
+L 5 D 122 tick_counts {1: 40, 2: 41, 3: 40, 4: 1} deviating 81 of 122 max_grid_error 1.3e-13
+  support size 1 largest error by trace duality 0.34242536
+L 6 D 365 tick_counts {1: 121, 2: 122, 3: 121, 4: 1} deviating 243 of 365 max_grid_error 1.1e-12
+  support size 1 largest error by trace duality 0.21107606
+PASS dense circuit checks.
