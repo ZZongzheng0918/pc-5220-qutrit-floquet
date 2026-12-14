@@ -4,7 +4,7 @@ The [analytical proof](proof.md) addresses the [registered PC-5220 question](htt
 
 ## Registered machine checker
 
-The [official task package](https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/main/tasks/PC-005220) registers a Lean theorem named `exists_localFloquet_strongETH_nonclock`. The official V1 verifier needs a complete `Solution.lean` and a specific Linux Lean 4.35.0 environment. There is no completed Lean formalization here. The actual [negative verdict](../check_output.txt) was returned at the missing-file check before invoking Lean. It supplies no mathematical judgment of the paper. No L4 or machine-verified result is claimed. The local machine also lacked the checker's prebuilt environment. The task package and its verifier have been kept out of these materials.
+The [official task package](https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/main/tasks/PC-005220) registers a Lean theorem named `exists_localFloquet_strongETH_nonclock`. The [formalization](../submission/Solution.lean) is the sole checker input. The [local checker output](../check_output.txt) concerns that target. See the [proof guide](../FORMAL.md) for the precise constants and the differences between the formal and analytical arguments.
 
 | Requirement | Location in the proof |
 |---|---|
@@ -22,6 +22,8 @@ These are separate scientific checks, not the official verifier.
 * [Orbit checks](orbit_checks.py) directly enumerate every nonzero physical Pauli label through length 5. They project a seed using $M^3-I$ and enumerate every ordered sum on its long orbit through length 7. They verify both possible gap offsets by integer arithmetic through length 100. [Output](orbit-output.txt).
 * [Dense matrices](matrix_checks.py) build the actual complex gates in the charge basis. They check unitarity and sector preservation, check Weyl conjugation on generators through length 4, and diagonalize both sectors through length 6. For the even sector they compare the gaps to the exact tick counts, including wraparound. They also optimize the matrix-element error over the entire operator norm unit ball by computing the trace norm of each reduced transition matrix after subtraction of the diagonal sector mean. This includes all site choices for one site through length 6 and for two sites through length 4. These matrix checks are floating-point diagnostics. [Output](matrix-output.txt).
 
+* [Time slices](check_frames.py) compare the formal recurrence with the Python circuit, check the rank of the change of coordinates and exhaust the normalized certificates at lengths two and three. [Output](frame-checks.txt).
+
 ## Corrections and limits
 
 An early run used $\epsilon=1/3$ starting at length two. The three-tick gap then equals $5/4$ in mean-spacing units and missed that threshold. The proved threshold $\epsilon=1/4$ includes equality and works for all $L\ge2$. The failed test and corrected runs appear in the [redacted command excerpt](../trace/commands.json).
@@ -34,7 +36,7 @@ Use CPython 3.12 with NumPy 2.3.5 and python-flint 0.9.0. From the repository ro
 
 ```sh
 python -I -B verify.py
-python -I -B submission/circuit.py 6
+python -I -B analysis/circuit.py 6
 ```
 
-The first command checks [the manifest](../SHA256SUMS) and runs the three independent test suites. The second emits the layer list for six sites. None of these commands submits anything.
+The first command checks [the manifest](../SHA256SUMS) and runs the four test suites. The second emits the layer list for six sites. None of these commands submits anything.

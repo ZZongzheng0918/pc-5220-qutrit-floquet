@@ -1,1 +1,1 @@
-{"valid": false, "level": null, "milestone": null, "score": null, "message": "missing submission\\Solution.lean"}
+{"valid": true, "level": "A", "milestone": "L4", "score": 1, "message": "accepted 1/1: ['exists_localFloquet_strongETH_nonclock']; time all:282s"}

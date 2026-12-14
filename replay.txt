@@ -39,4 +39,16 @@ L 5 D 122 tick_counts {1: 40, 2: 41, 3: 40, 4: 1} deviating 81 of 122 max_grid_e
 L 6 D 365 tick_counts {1: 121, 2: 122, 3: 121, 4: 1} deviating 243 of 365 max_grid_error 1.1e-12
   support size 1 largest error by trace duality 0.21107606
 PASS dense circuit checks.
-PASS scientific checks. Formal Lean proof still missing.
+L=2 exhaustive normalized certificates 3, distinct coefficient words 1, matches polynomial search
+L=3 exhaustive normalized certificates 27, distinct coefficient words 1, matches polynomial search
+L=2 N=4 rank=4 exact frame transitions=32
+L=3 N=10 rank=6 exact frame transitions=48
+L=4 N=28 rank=8 exact frame transitions=64
+L=5 N=82 rank=10 exact frame transitions=80
+L=6 N=244 rank=12 exact frame transitions=96
+L=7 N=730 rank=14 exact frame transitions=112
+L=8 N=2188 rank=16 exact frame transitions=128
+L=9 N=6562 rank=18 exact frame transitions=144
+L=10 N=19684 rank=20 exact frame transitions=160
+All finite diagnostics passed. Lean verification is separate.
+PASS scientific checks and recorded Lean verdict. See FORMAL.md to rerun the comparator.

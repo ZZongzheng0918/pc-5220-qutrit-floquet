@@ -1,0 +1,9 @@
+'QutritETH.computed_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritETH.good_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritETH.synth_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritETH.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_localFloquet_strongETH_nonclock' depends on axioms: [propext, Classical.choice, Quot.sound]
+exists_localFloquet_strongETH_nonclock :
+  ∃ d q m family charge z,
+    0 < d ∧
+      2 ≤ q ∧ 2 ≤ m ∧ (∃ a b, charge a ≠ charge b) ∧ PhysicsCommons.FloquetETH.HasNonclockStrongETH family charge z

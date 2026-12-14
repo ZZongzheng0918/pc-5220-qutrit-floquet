@@ -1,0 +1,60 @@
+{
+  "scope": "Selected Codex tool calls and outputs for the Lean follow-up, 2026-12-14. Paths and shell wrappers normalized. Excludes credentials, infrastructure details, personal paths and the gated verifier. This is an excerpt. Times shown where the original run recorded them.",
+  "proof_sha256": "b288eeb7bf4d2cbf17fdd5fff59f673fc6360be2fb60d03f39ca0e8399381d34",
+  "events": [
+    {
+      "command": "lean -j4 -o Extended.olean Extended.lean",
+      "exit": 0,
+      "output": "'QutritETH.circuit_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.action_implications' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.split_of_line' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.separation_from_action' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.conditional_solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.exists_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.full_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.local_detect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.sparse_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.orbit_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.two_power_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.split_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.orbit_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.ordered_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.ordered_from_samples' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.order_joint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.simple_from_samples' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.samples_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.normal_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.dynamical_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.period_unit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.six_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.place_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.wall_local' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.wall_moves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.step_doubles' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.fixed_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.wall_dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.wall_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "python -I -B check_frames.py",
+      "exit": 0,
+      "output": "L=2 exhaustive normalized certificates 3, distinct coefficient words 1, matches polynomial search\nL=3 exhaustive normalized certificates 27, distinct coefficient words 1, matches polynomial search\nL=2 N=4 rank=4 exact frame transitions=32\nL=3 N=10 rank=6 exact frame transitions=48\nL=4 N=28 rank=8 exact frame transitions=64\nL=5 N=82 rank=10 exact frame transitions=80\nL=6 N=244 rank=12 exact frame transitions=96\nL=7 N=730 rank=14 exact frame transitions=112\nL=8 N=2188 rank=16 exact frame transitions=128\nL=9 N=6562 rank=18 exact frame transitions=144\nL=10 N=19684 rank=20 exact frame transitions=160\nAll finite diagnostics passed. Lean verification is separate."
+    },
+    {
+      "command": "lean -j4 -o Stagger.olean Stagger.lean",
+      "exit": 1,
+      "output": "Stagger.lean:89:2: error: 'change' tactic failed, pattern\n  t (n + (2 * L - 1)) = 0\nis not definitionally equal to target\n  (frame L a t n s).2 = (0 s).2"
+    },
+    {
+      "command": "lean -j4 -o Observe.olean Observe.lean",
+      "exit": 1,
+      "output": "Observe.lean:10:42: error: Application type mismatch: The argument\n  z\nhas type\n  ExtK L\nof sort `Type` but is expected to have type\n  orderOf ?m.52 = 3 ^ ?m.44 + 1\nof sort `Prop` in the application\n  full_degree ?m.51 ?m.52 z"
+    },
+    {
+      "action": "Specify the implicit extension index by name in full_degree. Unfold the initial time slice at site zero before simplifying its second coordinate."
+    },
+    {
+      "command": "bash run Observe Stagger Frames NormalWord Final",
+      "description": "Module builds shown in dependency order. The Observe and Stagger branches ran concurrently.",
+      "exit": 0,
+      "output": "=== Observe\n=== Stagger\n=== Frames\n=== NormalWord\n=== Final"
+    },
+    {
+      "command": "python -I -B assemble.py --candidate",
+      "exit": 0,
+      "output_excerpt": "Bytes: 208775\nLines: 5458 Theorems: 346\nSHA256: b288eeb7bf4d2cbf17fdd5fff59f673fc6360be2fb60d03f39ca0e8399381d34"
+    },
+    {
+      "command": "lean -j4 -o Candidate.olean Candidate.lean",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j4 -o AuditFinal.olean AuditFinal.lean",
+      "exit": 0,
+      "output": "'QutritETH.computed_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.good_word' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.synth_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QutritETH.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]\n'exists_localFloquet_strongETH_nonclock' depends on axioms: [propext, Classical.choice, Quot.sound]\nexists_localFloquet_strongETH_nonclock :\n  ∃ d q m family charge z,\n    0 < d ∧\n      2 ≤ q ∧ 2 ≤ m ∧ (∃ a b, charge a ≠ charge b) ∧ PhysicsCommons.FloquetETH.HasNonclockStrongETH family charge z"
+    },
+    {
+      "command": "sha256sum submission/Solution.lean",
+      "output": "b288eeb7bf4d2cbf17fdd5fff59f673fc6360be2fb60d03f39ca0e8399381d34  submission/Solution.lean"
+    },
+    {
+      "command": "python3 -I -B check.py submission",
+      "started": "Mon Dec 14 03:55:21 AM UTC 2026",
+      "finished": "Mon Dec 14 04:00:03 AM UTC 2026",
+      "output": "{\"valid\": true, \"level\": \"A\", \"milestone\": \"L4\", \"score\": 1, \"message\": \"accepted 1/1: ['exists_localFloquet_strongETH_nonclock']; time all:282s\"}"
+    }
+  ]
+}
